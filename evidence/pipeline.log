@@ -1,5 +1,8 @@
-Commit a6ab5e1e0336994218493df9a89b4e3869c6fb45 UTC 2026-12-19T15:30:39.4549361Z offline=True
+Commit e615668f925dc54761679c8c6272f10507a611ba UTC 2026-12-19T16:09:08.6562047Z offline=False
+Environment Microsoft Windows 10.0.26300 PowerShell 7.6.9
 Restore SDK 10.0.302
 Build passed
 Tests passed. See evidence/tests.log
-FAIL Docker preflight (CommandNotFoundException)
+Offline manifest rendering passed. See evidence/manifests.log
+Docker client Docker version 29.10.2, build 57d3ebd
+FAIL Docker preflight (NativeCommandExitException)

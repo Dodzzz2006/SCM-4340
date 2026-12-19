@@ -1,0 +1,28 @@
+Offline manifest check at e615668f925dc54761679c8c6272f10507a611ba (no cluster access)
+kind: Namespace
+  name: scm-4340
+kind: ConfigMap
+  name: addresses
+  namespace: scm-4340
+kind: ConfigMap
+  name: rules
+  namespace: scm-4340
+kind: Service
+  name: capacity
+  namespace: scm-4340
+  type: ClusterIP
+kind: Service
+  name: enrolments
+  namespace: scm-4340
+  type: ClusterIP
+kind: Deployment
+  name: capacity
+  namespace: scm-4340
+  replicas: 1
+        image: scm-4340-capacity:e615668f925dc54761679c8c6272f10507a611ba
+kind: Deployment
+  name: enrolments
+  namespace: scm-4340
+  replicas: 1
+        image: scm-4340-enrolments:e615668f925dc54761679c8c6272f10507a611ba
+PASS offline rendering, resource counts, image tags and configuration references

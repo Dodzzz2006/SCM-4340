@@ -24,7 +24,7 @@ These are single-instance in-memory services. An independent restart can split t
 
 Use Windows with PowerShell 7.4+, Git and the .NET 10 SDK. Recorded environment: Windows build 26300, PowerShell 7.6.9, Git 2.56.0.windows.2, SDK 10.0.302 and installed .NET / ASP.NET Core runtime 10.0.10. Install a serviced .NET 10 runtime before continued use. Direct packages are Grpc.AspNetCore and Grpc.Tools 2.85.0, Google.Protobuf 3.36.2, CoreWCF.Http 1.8.1, JwtBearer and Microsoft.Bcl.Cryptography 10.0.16. Each project includes packages.lock.json. The free Checks console runner uses .NET assertions and exits nonzero on a failure.
 
-Run all commands from the cloned root. Use PowerShell 7, including for the scripts. Initial restore needs NuGet connectivity. The dev script keeps caches inside ignored .local.
+Run all commands from the cloned root. Use PowerShell 7, including for the scripts. Initial restore needs NuGet connectivity. NuGet packages, HTTP cache and scratch files stay under ignored .local on the project drive. The pipeline uses .local/tmp and restores TEMP and TMP on exit.
 
 ```powershell
 git status -sb
@@ -86,7 +86,7 @@ Expect 4360 then 4357. Replacing the resource in the XML with unknown gives HTTP
 
 ## Deployment and cleanup
 
-Requires Docker Desktop running Linux containers, kind and kubectl. These tools were absent on the inspected host. Check virtualization, WSL2 or another supported Linux backend, disk, installation permissions and cluster context first. Use a lab machine or contact the course team if local clusters are unavailable. Keep port 5101 free. Use the isolated lab cluster only.
+Requires Docker Desktop running Linux containers, kind and kubectl. Installed for this run: Docker Desktop 4.103.0, Docker CLI 29.10.2, kind 0.33.0 and kubectl 1.38.0. Windows required a restart to activate the virtualization features. See [host checks](evidence/deployment.log). Check virtualization, WSL2 or another supported Linux backend, disk, installation permissions and cluster context first. Use a lab machine or contact the course team if local clusters are unavailable. Keep port 5101 free. Use the isolated lab cluster only.
 
 ```powershell
 docker version
@@ -98,7 +98,9 @@ git status -sb
 ./pipeline.ps1
 ```
 
-The first invocation builds and runs both containers and cleans them up. The full invocation repeats that gate, creates or reuses kind cluster scm-4340 with its own kubeconfig, verifies kind-scm-4340, loads the images and deploys to namespace scm-4340. A random runtime Secret is piped to kubectl. The script replaces the capacity pod, logs the two pod names, restarts both Deployments and reruns the same smoke scenario. Changes are confined to the dedicated cluster. Deploying resets all lab data. The pipeline requires committed source and ignores evidence changes. Offline mode uses a previously populated package cache and skips NuGet audit during restore. Docker still requires cached or downloadable images and packages.
+After Windows feature installation, restart Windows, start Docker Desktop in Linux container mode and wait for docker version to return a Server section. Run ./validate-manifests.ps1 for an offline Kustomize render. This checks resource counts, references and image tags. A live rollout is still required.
+
+The DockerOnly invocation builds and runs both containers and cleans them up. The full invocation repeats that gate, creates or reuses kind cluster scm-4340 with its own kubeconfig, verifies kind-scm-4340, loads the images and deploys to namespace scm-4340. A random runtime Secret is piped to kubectl. The script replaces the capacity pod, logs the two pod names, restarts both Deployments and reruns the same smoke scenario. Changes are confined to the dedicated cluster. Deploying resets all lab data. The pipeline requires committed source and ignores evidence changes. Offline mode uses a previously populated package cache and skips NuGet audit during restore. Docker still requires cached or downloadable images and packages.
 
 Equivalent manual Docker commands after passing the tests:
 
