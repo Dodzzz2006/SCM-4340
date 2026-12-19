@@ -4,7 +4,7 @@ $ErrorActionPreference='Stop'
 $PSNativeCommandUseErrorActionPreference=$true
 Set-Location $PSScriptRoot
 . ./dev.ps1
-New-Item -ItemType Directory -Force .local,evidence | Out-Null
+New-Item -ItemType Directory -Force .local/tmp,evidence | Out-Null
 $log='evidence/pipeline.log'
 $sha=git rev-parse HEAD
 if (git status --porcelain -- . ':(exclude)evidence') { throw 'Commit source changes before deployment' }
@@ -28,8 +28,11 @@ function Start-Smoke {
     dotnet Checks/bin/Debug/net10.0/Checks.dll smoke | Tee-Object -FilePath $log -Append
 }
 $oldKey=$env:SigningKey
+$oldTemp=$env:TEMP
+$oldTmp=$env:TMP
 $stage='restore'
 try {
+    $env:TEMP=$env:TMP="$PSScriptRoot/.local/tmp"
     Record-Step "Environment $([Runtime.InteropServices.RuntimeInformation]::OSDescription) PowerShell $($PSVersionTable.PSVersion)"
     if ($env:GITHUB_ACTIONS -eq 'true') { Record-Step "GitHub Actions $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID" }
     Record-Step "Restore SDK $(dotnet --version)"
@@ -42,6 +45,11 @@ try {
     $stage='tests'
     dotnet Checks/bin/Debug/net10.0/Checks.dll all | Tee-Object -FilePath evidence/tests.log
     Record-Step 'Tests passed. See evidence/tests.log'
+    if (!$DockerOnly) {
+        $stage='offline manifest rendering'
+        ./validate-manifests.ps1 | Tee-Object -FilePath evidence/manifests.log
+        Record-Step 'Offline manifest rendering passed. See evidence/manifests.log'
+    }
     $stage='Docker preflight'
     Record-Step "Docker client $(docker --version)"
     $engine=docker version --format '{{.Server.Os}} {{.Server.Version}}'
@@ -79,7 +87,7 @@ try {
     } else { kind export kubeconfig --name $ns --kubeconfig $cfg }
     $target=kubectl --kubeconfig $cfg config current-context
     if ($target -ne $ctx) { throw 'Unexpected context' }
-    function Invoke-LabKubectl { kubectl --kubeconfig $cfg --context $ctx -n $ns @args }
+    function Invoke-LabKubectl { kubectl --cache-dir "$PSScriptRoot/.local/kube-cache" --kubeconfig $cfg --context $ctx -n $ns @args }
     Record-Step "Verified $target"
     Record-Step "Kubernetes server $(Invoke-LabKubectl version -o json | ConvertFrom-Json | ForEach-Object { $_.serverVersion.gitVersion })"
     kind load docker-image $a $b --name $ns
@@ -122,4 +130,8 @@ try {
 } catch {
     Record-Step "FAIL $stage ($($_.Exception.GetType().Name))"
     throw
-} finally { $env:SigningKey=$oldKey }
+} finally {
+    $env:SigningKey=$oldKey
+    $env:TEMP=$oldTemp
+    $env:TMP=$oldTmp
+}
