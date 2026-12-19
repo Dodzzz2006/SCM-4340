@@ -86,7 +86,7 @@ Expect 4360 then 4357. Replacing the resource in the XML with unknown gives HTTP
 
 ## Deployment and cleanup
 
-Requires Docker Desktop running Linux containers, kind and kubectl. Installed for this run: Docker Desktop 4.103.0, Docker CLI 29.10.2, kind 0.33.0 and kubectl 1.38.0. Windows required a restart to activate the virtualization features. See [host checks](evidence/deployment.log). Check virtualization, WSL2 or another supported Linux backend, disk, installation permissions and cluster context first. Use a lab machine or contact the course team if local clusters are unavailable. Keep port 5101 free. Use the isolated lab cluster only.
+Requires Docker Desktop running Linux containers, kind and kubectl. Installed for this run: WSL 3.0.5.0, Docker Desktop 4.103.0, Docker CLI 29.10.2, kind 0.33.0 and kubectl 1.38.0. Windows required a restart to activate the virtualization features. See [host checks](evidence/deployment.log). Check virtualization, WSL2 or another supported Linux backend, disk, installation permissions and cluster context first. Use a lab machine or contact the course team if local clusters are unavailable. Keep port 5101 free. Use the isolated lab cluster only.
 
 ```powershell
 docker version
@@ -98,7 +98,7 @@ git status -sb
 ./pipeline.ps1
 ```
 
-After Windows feature installation, restart Windows, start Docker Desktop in Linux container mode and wait for docker version to return a Server section. Run ./validate-manifests.ps1 for an offline Kustomize render. This checks resource counts, references and image tags. A live rollout is still required.
+After Windows feature installation, restart Windows, check wsl --status for virtualization errors, start Docker Desktop in Linux container mode and wait for docker version to return a Server section. Run ./validate-manifests.ps1 for an offline Kustomize render. This checks resource counts, references and image tags. A live rollout is still required.
 
 The DockerOnly invocation builds and runs both containers and cleans them up. The full invocation repeats that gate, creates or reuses kind cluster scm-4340 with its own kubeconfig, verifies kind-scm-4340, loads the images and deploys to namespace scm-4340. A random runtime Secret is piped to kubectl. The script replaces the capacity pod, logs the two pod names, restarts both Deployments and reruns the same smoke scenario. Changes are confined to the dedicated cluster. Deploying resets all lab data. The pipeline requires committed source and ignores evidence changes. Offline mode uses a previously populated package cache and skips NuGet audit during restore. Docker still requires cached or downloadable images and packages.
 

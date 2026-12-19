@@ -15,3 +15,10 @@ kubectl contexts: 0
 Status              stopped
 VirtualMachinePlatform InstallState=1
 Microsoft-Windows-Subsystem-Linux InstallState=1
+Post-install verification UTC 2026-12-19T16:24:42.3410125Z
+WSL installation drive: D:\
+WSL version: 3.0.5.0
+Kernel version: 6.18.58.1-1
+Status              stopped
+Docker engine probe timed out after 12 s
+wsl --status before reboot: WSL2 is unable to start since virtualization is not enabled on this machine.
