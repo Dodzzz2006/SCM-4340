@@ -1,0 +1,8 @@
+Intentional negative check in a separate local clone. Held loopback port 5212 to prevent the test fixture starting.
+Commit 724490ebea763b19c5a6c34afc81bd902e4726ba UTC 2026-12-19T19:47:47.7536382Z offline=True
+Environment Microsoft Windows 10.0.26300 PowerShell 7.6.9
+Restore SDK 10.0.302
+Build passed
+FAIL tests (NativeCommandExitException)
+Process exit 1
+PASS test gate stopped before Docker and deployment

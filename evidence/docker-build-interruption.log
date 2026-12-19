@@ -1,0 +1,9 @@
+Commit 724490ebea763b19c5a6c34afc81bd902e4726ba UTC 2026-12-19T16:36:18.4221570Z offline=False
+Environment Microsoft Windows 10.0.26300 PowerShell 7.6.9
+Restore SDK 10.0.302
+Build passed
+Tests passed. See evidence/tests.log
+Offline manifest rendering passed. See evidence/manifests.log
+Docker client Docker version 29.10.2, build 57d3ebd
+Docker server linux 29.10.2
+FAIL Docker build (NativeCommandExitException)

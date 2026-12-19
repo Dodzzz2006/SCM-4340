@@ -86,6 +86,10 @@ Expect 4360 then 4357. Replacing the resource in the XML with unknown gives HTTP
 
 ## Deployment and cleanup
 
+On 19 December 2026, commit `724490e` passed the [full pipeline](evidence/pipeline.log). All six local cases passed before image creation. The same smoke scenario passed on a Docker network, on Kubernetes v1.37.0, and after replacing the capacity pod and resetting both services. The [live checks](evidence/deployment.log) recorded two ready replicas in total, one per service. An [earlier build](evidence/docker-build-interruption.log) stopped when the registry connection failed. Retrying the image downloads resolved that failure.
+
+The [test gate check](evidence/test-gate.log) intentionally held port 5212 in a separate clone. The test process failed and the pipeline returned exit code 1 before Docker or Kubernetes operations. The successful deployment was left running.
+
 Requires Docker Desktop running Linux containers, kind and kubectl. Installed for this run: WSL 3.0.5.0, Docker Desktop 4.103.0, Docker CLI 29.10.2, kind 0.33.0 and kubectl 1.38.0. Windows required a restart to activate the virtualization features. See [host checks](evidence/deployment.log). Check virtualization, WSL2 or another supported Linux backend, disk, installation permissions and cluster context first. Use a lab machine or contact the course team if local clusters are unavailable. Keep port 5101 free. Use the isolated lab cluster only.
 
 ```powershell
@@ -98,7 +102,7 @@ git status -sb
 ./pipeline.ps1
 ```
 
-After Windows feature installation, restart Windows, check wsl --status for virtualization errors, start Docker Desktop in Linux container mode and wait for docker version to return a Server section. Run ./validate-manifests.ps1 for an offline Kustomize render. This checks resource counts, references and image tags. A live rollout is still required.
+After Windows feature installation, restart Windows, check wsl --status for virtualization errors, start Docker Desktop in Linux container mode and wait for docker version to return a Server section. Run ./validate-manifests.ps1 for an offline Kustomize render. This checks resource counts, references and image tags. Use the full pipeline to verify the live rollout.
 
 The DockerOnly invocation builds and runs both containers and cleans them up. The full invocation repeats that gate, creates or reuses kind cluster scm-4340 with its own kubeconfig, verifies kind-scm-4340, loads the images and deploys to namespace scm-4340. A random runtime Secret is piped to kubectl. The script replaces the capacity pod, logs the two pod names, restarts both Deployments and reruns the same smoke scenario. Changes are confined to the dedicated cluster. Deploying resets all lab data. The pipeline requires committed source and ignores evidence changes. Offline mode uses a previously populated package cache and skips NuGet audit during restore. Docker still requires cached or downloadable images and packages.
 

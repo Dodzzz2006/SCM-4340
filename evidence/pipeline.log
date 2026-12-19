@@ -1,8 +1,67 @@
-Commit e615668f925dc54761679c8c6272f10507a611ba UTC 2026-12-19T16:09:08.6562047Z offline=False
+Commit 724490ebea763b19c5a6c34afc81bd902e4726ba UTC 2026-12-19T19:41:46.0273119Z offline=False
 Environment Microsoft Windows 10.0.26300 PowerShell 7.6.9
 Restore SDK 10.0.302
 Build passed
 Tests passed. See evidence/tests.log
 Offline manifest rendering passed. See evidence/manifests.log
 Docker client Docker version 29.10.2, build 57d3ebd
-FAIL Docker preflight (NativeCommandExitException)
+Docker server linux 29.10.2
+Built scm-4340-enrolments:724490ebea763b19c5a6c34afc81bd902e4726ba scm-4340-capacity:724490ebea763b19c5a6c34afc81bd902e4726ba
+Docker scm-4340-16136 containers 27208cda42a7ebf9899ec229ad3e95d9e04e2c17fa260be08eb92e7f2c96dfd5 d1ba09a0c28890ac5de8f4a1ad9021f2c2a1035d1e81eda902d5616c97ce79d2
+CASE smoke
+WS invalid subscription rejected, subscribed to 4340-R1
+01 initial SOAP 4360 WS none (300ms) id= activeSeats=0
+02 POST 201 SOAP 4357 WS Created id=ccbe8b1d-63c5-4c21-be66-d72606c49454 activeSeats=3
+03 duplicate 409 SOAP 4357 WS none (300ms) id=ccbe8b1d-63c5-4c21-be66-d72606c49454 activeSeats=3
+04 PUT 200 SOAP 4355 WS Updated id=ccbe8b1d-63c5-4c21-be66-d72606c49454 activeSeats=5
+05 PUT 400 SOAP 4355 WS none (300ms) id=ccbe8b1d-63c5-4c21-be66-d72606c49454 activeSeats=5
+06 DELETE 403 SOAP 4355 WS none (300ms) id=ccbe8b1d-63c5-4c21-be66-d72606c49454 activeSeats=5
+07 DELETE 200 GET 404 SOAP 4360 WS Cancelled id=ccbe8b1d-63c5-4c21-be66-d72606c49454 activeSeats=0
+08 DELETE 404 SOAP 4360 WS none (300ms) id=ccbe8b1d-63c5-4c21-be66-d72606c49454 activeSeats=0
+SOAP 1.1 Fault 500 Unknown course
+SOAP 4359 WS Created id=17782471-82ef-4a15-bc8c-ce191a271b22 activeSeats=1
+SOAP 4360 WS Cancelled id=17782471-82ef-4a15-bc8c-ce191a271b22 activeSeats=0
+PASS smoke
+PASS Docker network smoke
+kind v0.33.0 go1.26.7 windows/amd64 / Client Version: v1.38.0 Kustomize Version: v5.8.3
+Verified kind-scm-4340
+Kubernetes server v1.37.0
+Loaded both images into scm-4340
+Initial capacity-5f4ffd84c8-q2tqj phase=Running ready=True image=scm-4340-capacity:724490ebea763b19c5a6c34afc81bd902e4726ba
+Initial enrolments-75fc8d8cbd-bbg69 phase=Running ready=True image=scm-4340-enrolments:724490ebea763b19c5a6c34afc81bd902e4726ba
+CASE smoke
+WS invalid subscription rejected, subscribed to 4340-R1
+01 initial SOAP 4360 WS none (300ms) id= activeSeats=0
+02 POST 201 SOAP 4357 WS Created id=b7e7b204-ed33-4798-aade-c1954f228d75 activeSeats=3
+03 duplicate 409 SOAP 4357 WS none (300ms) id=b7e7b204-ed33-4798-aade-c1954f228d75 activeSeats=3
+04 PUT 200 SOAP 4355 WS Updated id=b7e7b204-ed33-4798-aade-c1954f228d75 activeSeats=5
+05 PUT 400 SOAP 4355 WS none (300ms) id=b7e7b204-ed33-4798-aade-c1954f228d75 activeSeats=5
+06 DELETE 403 SOAP 4355 WS none (300ms) id=b7e7b204-ed33-4798-aade-c1954f228d75 activeSeats=5
+07 DELETE 200 GET 404 SOAP 4360 WS Cancelled id=b7e7b204-ed33-4798-aade-c1954f228d75 activeSeats=0
+08 DELETE 404 SOAP 4360 WS none (300ms) id=b7e7b204-ed33-4798-aade-c1954f228d75 activeSeats=0
+SOAP 1.1 Fault 500 Unknown course
+SOAP 4359 WS Created id=79da5ae2-41a4-4cfd-9bf3-3adf1ccf7edf activeSeats=1
+SOAP 4360 WS Cancelled id=79da5ae2-41a4-4cfd-9bf3-3adf1ccf7edf activeSeats=0
+PASS smoke
+PASS Kubernetes smoke
+Before capacity-5f4ffd84c8-q2tqj
+After capacity-5f4ffd84c8-v7wgs
+Replaced capacity-5f4ffd84c8-v7wgs phase=Running ready=True image=scm-4340-capacity:724490ebea763b19c5a6c34afc81bd902e4726ba
+Replaced enrolments-75fc8d8cbd-bbg69 phase=Running ready=True image=scm-4340-enrolments:724490ebea763b19c5a6c34afc81bd902e4726ba
+Reset capacity-76f5867c5d-dcvh7 phase=Running ready=True image=scm-4340-capacity:724490ebea763b19c5a6c34afc81bd902e4726ba
+Reset enrolments-57cd69865b-8zppw phase=Running ready=True image=scm-4340-enrolments:724490ebea763b19c5a6c34afc81bd902e4726ba
+CASE smoke
+WS invalid subscription rejected, subscribed to 4340-R1
+01 initial SOAP 4360 WS none (300ms) id= activeSeats=0
+02 POST 201 SOAP 4357 WS Created id=464eb536-80a5-4844-ba46-22e3593f7cee activeSeats=3
+03 duplicate 409 SOAP 4357 WS none (300ms) id=464eb536-80a5-4844-ba46-22e3593f7cee activeSeats=3
+04 PUT 200 SOAP 4355 WS Updated id=464eb536-80a5-4844-ba46-22e3593f7cee activeSeats=5
+05 PUT 400 SOAP 4355 WS none (300ms) id=464eb536-80a5-4844-ba46-22e3593f7cee activeSeats=5
+06 DELETE 403 SOAP 4355 WS none (300ms) id=464eb536-80a5-4844-ba46-22e3593f7cee activeSeats=5
+07 DELETE 200 GET 404 SOAP 4360 WS Cancelled id=464eb536-80a5-4844-ba46-22e3593f7cee activeSeats=0
+08 DELETE 404 SOAP 4360 WS none (300ms) id=464eb536-80a5-4844-ba46-22e3593f7cee activeSeats=0
+SOAP 1.1 Fault 500 Unknown course
+SOAP 4359 WS Created id=fb85aa92-7a6e-4b72-b157-1e87779172fd activeSeats=1
+SOAP 4360 WS Cancelled id=fb85aa92-7a6e-4b72-b157-1e87779172fd activeSeats=0
+PASS smoke
+PASS full pipeline

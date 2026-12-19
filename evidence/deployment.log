@@ -1,24 +1,21 @@
-Windows local environment. UTC 2026-12-19T16:11:02.5268183Z
-[2026-12-19T16:05:54.402757400Z][InstallWorkflow-EnableFeaturesAction][I] Enabled Windows features that require computer restart: VirtualMachinePlatform, Microsoft-Windows-Subsystem-Linux
-[2026-12-19T16:06:28.364521900Z][InstallWorkflow-EnableFeaturesAction][I] Enabled Windows features that require computer restart: Microsoft-Hyper-V
-[2026-12-19T16:06:30.838732400Z][InstallWorkflow][I] Installation succeeded
-Backend: wsl2
-Docker data drive: D:\
-docker drive: D:\
-kind drive: D:\
-kubectl drive: D:\
-Docker version 29.10.2, build 57d3ebd
-kind v0.33.0 go1.26.7 windows/amd64
-Client Version: v1.38.0
-Kustomize Version: v5.8.3
-kubectl contexts: 0
-Status              stopped
-VirtualMachinePlatform InstallState=1
-Microsoft-Windows-Subsystem-Linux InstallState=1
-Post-install verification UTC 2026-12-19T16:24:42.3410125Z
-WSL installation drive: D:\
-WSL version: 3.0.5.0
-Kernel version: 6.18.58.1-1
-Status              stopped
-Docker engine probe timed out after 12 s
-wsl --status before reboot: WSL2 is unable to start since virtualization is not enabled on this machine.
+Post-restart deployment at 2026-12-19T19:47:13.2365322Z commit 724490ebea763b19c5a6c34afc81bd902e4726ba
+Default Version: 2
+Engine: linux 29.10.2
+Docker disk docker_data.vhdx on D:\
+Docker disk ext4.vhdx on D:\
+Verified context kind-scm-4340
+DEPLOYMENT   DESIRED   READY   AVAILABLE
+capacity     1         1       1
+enrolments   1         1       1
+POD                           STATE     READY   RESTARTS
+capacity-76f5867c5d-dcvh7     Running   true    0
+enrolments-57cd69865b-8zppw   Running   true    0
+SERVICE      TYPE        PORT
+capacity     ClusterIP   5102
+enrolments   ClusterIP   5101
+configmap/rules
+configmap/addresses
+secret/jwt
+scm-4340-capacity:724490ebea763b19c5a6c34afc81bd902e4726ba sha256:50e14870af9ecbb8783c17ba6d8dd4f95873bf758d6a0f574265ae784ce84785
+scm-4340-enrolments:724490ebea763b19c5a6c34afc81bd902e4726ba sha256:8afd140f1c124b6a2b2779f6931503060c43320385214d31ad7277f4be1734b3
+PASS live deployment checks

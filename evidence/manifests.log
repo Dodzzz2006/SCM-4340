@@ -1,4 +1,4 @@
-Offline manifest check at e615668f925dc54761679c8c6272f10507a611ba (no cluster access)
+Offline manifest check at 724490ebea763b19c5a6c34afc81bd902e4726ba (no cluster access)
 kind: Namespace
   name: scm-4340
 kind: ConfigMap
@@ -19,10 +19,10 @@ kind: Deployment
   name: capacity
   namespace: scm-4340
   replicas: 1
-        image: scm-4340-capacity:e615668f925dc54761679c8c6272f10507a611ba
+        image: scm-4340-capacity:724490ebea763b19c5a6c34afc81bd902e4726ba
 kind: Deployment
   name: enrolments
   namespace: scm-4340
   replicas: 1
-        image: scm-4340-enrolments:e615668f925dc54761679c8c6272f10507a611ba
+        image: scm-4340-enrolments:724490ebea763b19c5a6c34afc81bd902e4726ba
 PASS offline rendering, resource counts, image tags and configuration references

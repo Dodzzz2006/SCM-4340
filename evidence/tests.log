@@ -1,16 +1,16 @@
 CASE baseline
 WS invalid subscription rejected, subscribed to 4340-R1
 01 initial SOAP 4360 WS none (300ms) id= activeSeats=0
-02 POST 201 SOAP 4357 WS Created id=cb08c781-542e-4685-963a-c6527be7ffd9 activeSeats=3
-03 duplicate 409 SOAP 4357 WS none (300ms) id=cb08c781-542e-4685-963a-c6527be7ffd9 activeSeats=3
-04 PUT 200 SOAP 4355 WS Updated id=cb08c781-542e-4685-963a-c6527be7ffd9 activeSeats=5
-05 PUT 400 SOAP 4355 WS none (300ms) id=cb08c781-542e-4685-963a-c6527be7ffd9 activeSeats=5
-06 DELETE 403 SOAP 4355 WS none (300ms) id=cb08c781-542e-4685-963a-c6527be7ffd9 activeSeats=5
-07 DELETE 200 GET 404 SOAP 4360 WS Cancelled id=cb08c781-542e-4685-963a-c6527be7ffd9 activeSeats=0
-08 DELETE 404 SOAP 4360 WS none (300ms) id=cb08c781-542e-4685-963a-c6527be7ffd9 activeSeats=0
+02 POST 201 SOAP 4357 WS Created id=81ec87c7-8d50-4c30-bdb3-c5d51654e004 activeSeats=3
+03 duplicate 409 SOAP 4357 WS none (300ms) id=81ec87c7-8d50-4c30-bdb3-c5d51654e004 activeSeats=3
+04 PUT 200 SOAP 4355 WS Updated id=81ec87c7-8d50-4c30-bdb3-c5d51654e004 activeSeats=5
+05 PUT 400 SOAP 4355 WS none (300ms) id=81ec87c7-8d50-4c30-bdb3-c5d51654e004 activeSeats=5
+06 DELETE 403 SOAP 4355 WS none (300ms) id=81ec87c7-8d50-4c30-bdb3-c5d51654e004 activeSeats=5
+07 DELETE 200 GET 404 SOAP 4360 WS Cancelled id=81ec87c7-8d50-4c30-bdb3-c5d51654e004 activeSeats=0
+08 DELETE 404 SOAP 4360 WS none (300ms) id=81ec87c7-8d50-4c30-bdb3-c5d51654e004 activeSeats=0
 SOAP 1.1 Fault 500 Unknown course
-SOAP 4359 WS Created id=6d5e8295-b51b-49c0-b010-c0eea2c801ae activeSeats=1
-SOAP 4360 WS Cancelled id=6d5e8295-b51b-49c0-b010-c0eea2c801ae activeSeats=0
+SOAP 4359 WS Created id=5822a0b3-a416-43c7-a4d4-6e8335d496a5 activeSeats=1
+SOAP 4360 WS Cancelled id=5822a0b3-a416-43c7-a4d4-6e8335d496a5 activeSeats=0
 PASS baseline
 CASE extra
 WS invalid subscription rejected, subscribed to 4340-R1
@@ -19,47 +19,47 @@ POST 0 400 SOAP 4360 WS none (300ms) id= activeSeats=0
 POST 1.5 400 SOAP 4360 WS none (300ms) id= activeSeats=0
 POST 6 400 SOAP 4360 WS none (300ms) id= activeSeats=0
 Unknown course 404 SOAP 4360 WS none (300ms) id= activeSeats=0
-SOAP 4355 WS Created id=37c5599c-47d1-4535-b2f7-bd13c1f29f93 activeSeats=5
-SOAP 4359 WS Updated id=37c5599c-47d1-4535-b2f7-bd13c1f29f93 activeSeats=1
-Same team R2 SOAP 4359 WS none (300ms) id=37c5599c-47d1-4535-b2f7-bd13c1f29f93 activeSeats=1
-SOAP 4360 WS Cancelled id=37c5599c-47d1-4535-b2f7-bd13c1f29f93 activeSeats=0
-10 concurrent requests, one winner SOAP 4357 WS Created id=b24c520c-262c-4650-a23c-da6e61e1a173 activeSeats=3
+SOAP 4355 WS Created id=b7b8c9e2-9cb8-4d36-ac40-36a2d529d72f activeSeats=5
+SOAP 4359 WS Updated id=b7b8c9e2-9cb8-4d36-ac40-36a2d529d72f activeSeats=1
+Same team R2 SOAP 4359 WS none (300ms) id=b7b8c9e2-9cb8-4d36-ac40-36a2d529d72f activeSeats=1
+SOAP 4360 WS Cancelled id=b7b8c9e2-9cb8-4d36-ac40-36a2d529d72f activeSeats=0
+10 concurrent requests, one winner SOAP 4357 WS Created id=ebf75e2b-2e86-44c0-8d93-4d46e1bb3473 activeSeats=3
 PASS extra
 CASE security
 WS invalid subscription rejected, subscribed to 4340-R1
-SOAP 4359 WS Created id=47b6c8f8-ad25-422a-9677-5c76510ca392 activeSeats=1
-JWT missing REST/WS 401 SOAP 4359 WS none (300ms) id=47b6c8f8-ad25-422a-9677-5c76510ca392 activeSeats=1
-JWT malformed REST/WS 401 SOAP 4359 WS none (300ms) id=47b6c8f8-ad25-422a-9677-5c76510ca392 activeSeats=1
-JWT signature REST/WS 401 SOAP 4359 WS none (300ms) id=47b6c8f8-ad25-422a-9677-5c76510ca392 activeSeats=1
-JWT expired REST/WS 401 SOAP 4359 WS none (300ms) id=47b6c8f8-ad25-422a-9677-5c76510ca392 activeSeats=1
-JWT issuer REST/WS 401 SOAP 4359 WS none (300ms) id=47b6c8f8-ad25-422a-9677-5c76510ca392 activeSeats=1
-JWT audience REST/WS 401 SOAP 4359 WS none (300ms) id=47b6c8f8-ad25-422a-9677-5c76510ca392 activeSeats=1
-User PUT 403 SOAP 4359 WS none (300ms) id=47b6c8f8-ad25-422a-9677-5c76510ca392 activeSeats=1
-Immutable or invalid PUT 400 SOAP 4359 WS none (300ms) id=47b6c8f8-ad25-422a-9677-5c76510ca392 activeSeats=1
-Immutable or invalid PUT 400 SOAP 4359 WS none (300ms) id=47b6c8f8-ad25-422a-9677-5c76510ca392 activeSeats=1
-Immutable or invalid PUT 400 SOAP 4359 WS none (300ms) id=47b6c8f8-ad25-422a-9677-5c76510ca392 activeSeats=1
-Immutable or invalid PUT 400 SOAP 4359 WS none (300ms) id=47b6c8f8-ad25-422a-9677-5c76510ca392 activeSeats=1
+SOAP 4359 WS Created id=de4a10a3-cf86-4f26-993b-5d9a5702718e activeSeats=1
+JWT missing REST/WS 401 SOAP 4359 WS none (300ms) id=de4a10a3-cf86-4f26-993b-5d9a5702718e activeSeats=1
+JWT malformed REST/WS 401 SOAP 4359 WS none (300ms) id=de4a10a3-cf86-4f26-993b-5d9a5702718e activeSeats=1
+JWT signature REST/WS 401 SOAP 4359 WS none (300ms) id=de4a10a3-cf86-4f26-993b-5d9a5702718e activeSeats=1
+JWT expired REST/WS 401 SOAP 4359 WS none (300ms) id=de4a10a3-cf86-4f26-993b-5d9a5702718e activeSeats=1
+JWT issuer REST/WS 401 SOAP 4359 WS none (300ms) id=de4a10a3-cf86-4f26-993b-5d9a5702718e activeSeats=1
+JWT audience REST/WS 401 SOAP 4359 WS none (300ms) id=de4a10a3-cf86-4f26-993b-5d9a5702718e activeSeats=1
+User PUT 403 SOAP 4359 WS none (300ms) id=de4a10a3-cf86-4f26-993b-5d9a5702718e activeSeats=1
+Immutable or invalid PUT 400 SOAP 4359 WS none (300ms) id=de4a10a3-cf86-4f26-993b-5d9a5702718e activeSeats=1
+Immutable or invalid PUT 400 SOAP 4359 WS none (300ms) id=de4a10a3-cf86-4f26-993b-5d9a5702718e activeSeats=1
+Immutable or invalid PUT 400 SOAP 4359 WS none (300ms) id=de4a10a3-cf86-4f26-993b-5d9a5702718e activeSeats=1
+Immutable or invalid PUT 400 SOAP 4359 WS none (300ms) id=de4a10a3-cf86-4f26-993b-5d9a5702718e activeSeats=1
 PASS security
 CASE small
 WS invalid subscription rejected, subscribed to 4340-R1
 2 available, 3 requested 409 SOAP 2 WS none (300ms) id= activeSeats=0
-SOAP 1 WS Created id=667c372f-c831-4b35-ad01-fe0dcfa1cd01 activeSeats=1
-SOAP 1 WS none (300ms) id=667c372f-c831-4b35-ad01-fe0dcfa1cd01 activeSeats=1
-SOAP 2 WS Cancelled id=667c372f-c831-4b35-ad01-fe0dcfa1cd01 activeSeats=0
+SOAP 1 WS Created id=cf3e3bf6-674d-4e51-bf0a-1dd9d5dc1ec2 activeSeats=1
+SOAP 1 WS none (300ms) id=cf3e3bf6-674d-4e51-bf0a-1dd9d5dc1ec2 activeSeats=1
+SOAP 2 WS Cancelled id=cf3e3bf6-674d-4e51-bf0a-1dd9d5dc1ec2 activeSeats=0
 gRPC concurrent reserves, idempotent replay, invalid quantity and duplicate release passed
 PASS small
 CASE outage
 WS invalid subscription rejected, subscribed to 4340-R1
 B process absent: POST 503, quiet
 SOAP 4360 WS none (300ms) id= activeSeats=0
-SOAP 4357 WS Created id=f6866b41-2713-45e6-8624-b9553ed967e6 activeSeats=3
-TCP outage PUT DELETE POST 503, restored without reset SOAP 4357 WS none (300ms) id=f6866b41-2713-45e6-8624-b9553ed967e6 activeSeats=3
-SOAP 4357 WS none (300ms) id=f6866b41-2713-45e6-8624-b9553ed967e6 activeSeats=3
+SOAP 4357 WS Created id=90c38f72-daeb-4e44-9e91-9454bfc9a42f activeSeats=3
+TCP outage PUT DELETE POST 503, restored without reset SOAP 4357 WS none (300ms) id=90c38f72-daeb-4e44-9e91-9454bfc9a42f activeSeats=3
+SOAP 4357 WS none (300ms) id=90c38f72-daeb-4e44-9e91-9454bfc9a42f activeSeats=3
 PASS outage
 CASE boundary
 WS invalid subscription rejected, subscribed to 4340-R1
 SOAP 4360 WS none (300ms) id= activeSeats=0
-SOAP 4355 WS Created id=ff9fafa8-02cd-435b-8502-99ac5e26947f activeSeats=5
-SOAP 4355 WS none (300ms) id=ff9fafa8-02cd-435b-8502-99ac5e26947f activeSeats=5
+SOAP 4355 WS Created id=77a55a95-ebec-4045-84b3-ab0ccf9e4b12 activeSeats=5
+SOAP 4355 WS none (300ms) id=77a55a95-ebec-4045-84b3-ab0ccf9e4b12 activeSeats=5
 PASS 5 accepted, 6 rejected on POST and PUT
 PASS boundary
