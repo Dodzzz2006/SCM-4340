@@ -1,0 +1,33 @@
+Clean source archive a6ab5e1e0336994218493df9a89b4e3869c6fb45
+  Determining projects to restore...
+  Restored <archive>\Enrolments\Enrolments.csproj (in 243 ms).
+  Restored <archive>\Capacity\Capacity.csproj (in 243 ms).
+  Restored <archive>\Shared\Shared.csproj (in 243 ms).
+  Restored <archive>\Checks\Checks.csproj (in 243 ms).
+  Shared -> <archive>\Shared\bin\Debug\net10.0\Shared.dll
+  Capacity -> <archive>\Capacity\bin\Debug\net10.0\Capacity.dll
+  Checks -> <archive>\Checks\bin\Debug\net10.0\Checks.dll
+  Enrolments -> <archive>\Enrolments\bin\Debug\net10.0\Enrolments.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:30.59
+CASE boundary
+WS invalid subscription rejected, subscribed to 4340-R1
+SOAP 4360 WS none (300ms) id= activeSeats=0
+SOAP 4356 WS Created id=35767578-4620-4ef2-813d-c2391ef477e7 activeSeats=4
+SOAP 4356 WS none (300ms) id=35767578-4620-4ef2-813d-c2391ef477e7 activeSeats=4
+PASS 4 accepted, 5 rejected on POST and PUT
+PASS boundary
+CASE boundary
+WS invalid subscription rejected, subscribed to 4340-R1
+SOAP 4360 WS none (300ms) id= activeSeats=0
+SOAP 4355 WS Created id=ed140e28-7a22-4830-a008-e0f358e3f388 activeSeats=5
+SOAP 4355 WS none (300ms) id=ed140e28-7a22-4830-a008-e0f358e3f388 activeSeats=5
+PASS 5 accepted, 6 rejected on POST and PUT
+PASS boundary
+Workspace vs exported archive byte comparison differed (LF vs CRLF).
+Original archive and restored copy SHA256 match: 4D53E65FA98E0B9E8137C4F08C3C5C4ADAAFAC9E3957E09B714166953616C4CA
+Normalized restored file and HEAD Git blob match: 3d4f0ce1ff53113895f6a2fe6f08b1c0a79eebb6

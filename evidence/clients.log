@@ -1,0 +1,40 @@
+OpenAPI 3.0.3, WSDL root definitions
+[
+  {
+    "transactionId": "169ce686-65c8-4b4f-998b-4a0e2c46b008",
+    "team": "Team-A",
+    "resourceId": "4340-R1",
+    "seats": 3
+  },
+  {
+    "transactionId": "169ce686-65c8-4b4f-998b-4a0e2c46b008",
+    "team": "Team-A",
+    "resourceId": "4340-R1",
+    "seats": 5
+  },
+  {
+    "transactionId": "169ce686-65c8-4b4f-998b-4a0e2c46b008",
+    "team": "Team-A",
+    "resourceId": "4340-R1",
+    "seats": 5
+  }
+]
+WS invalid subscription rejected, subscribed to 4340-R1
+{
+  "transactionId": "169ce686-65c8-4b4f-998b-4a0e2c46b008",
+  "resourceId": "4340-R1",
+  "eventType": "Created",
+  "remainingCapacity": 4357
+}
+{
+  "transactionId": "169ce686-65c8-4b4f-998b-4a0e2c46b008",
+  "resourceId": "4340-R1",
+  "eventType": "Updated",
+  "remainingCapacity": 4355
+}
+{
+  "transactionId": "169ce686-65c8-4b4f-998b-4a0e2c46b008",
+  "resourceId": "4340-R1",
+  "eventType": "Cancelled",
+  "remainingCapacity": 4360
+}

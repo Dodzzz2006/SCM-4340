@@ -1,0 +1,5 @@
+Commit a6ab5e1e0336994218493df9a89b4e3869c6fb45 UTC 2026-12-19T15:30:39.4549361Z offline=True
+Restore SDK 10.0.302
+Build passed
+Tests passed. See evidence/tests.log
+FAIL Docker preflight (CommandNotFoundException)
