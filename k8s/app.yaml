@@ -1,0 +1,119 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: addresses
+data:
+  CapacityUrl: http://capacity:5102
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: capacity
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: capacity
+  template:
+    metadata:
+      labels:
+        app: capacity
+    spec:
+      containers:
+        - name: capacity
+          image: scm-4340-capacity:REVISION
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5102
+          env:
+            - name: RULES_PATH
+              value: /rules/assignment-config.json
+          volumeMounts:
+            - name: rules
+              mountPath: /rules
+              readOnly: true
+          readinessProbe:
+            tcpSocket:
+              port: 5102
+            periodSeconds: 3
+            timeoutSeconds: 5
+      volumes:
+        - name: rules
+          configMap:
+            name: rules
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: capacity
+spec:
+  type: ClusterIP
+  selector:
+    app: capacity
+  ports:
+    - port: 5102
+      targetPort: 5102
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: enrolments
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: enrolments
+  template:
+    metadata:
+      labels:
+        app: enrolments
+    spec:
+      containers:
+        - name: enrolments
+          image: scm-4340-enrolments:REVISION
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5101
+          env:
+            - name: RULES_PATH
+              value: /rules/assignment-config.json
+            - name: CapacityUrl
+              valueFrom:
+                configMapKeyRef:
+                  name: addresses
+                  key: CapacityUrl
+            - name: SigningKey
+              valueFrom:
+                secretKeyRef:
+                  name: jwt
+                  key: SigningKey
+          volumeMounts:
+            - name: rules
+              mountPath: /rules
+              readOnly: true
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 5101
+            periodSeconds: 3
+            timeoutSeconds: 5
+      volumes:
+        - name: rules
+          configMap:
+            name: rules
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: enrolments
+spec:
+  type: ClusterIP
+  selector:
+    app: enrolments
+  ports:
+    - port: 5101
+      targetPort: 5101
