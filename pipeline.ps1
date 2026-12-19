@@ -23,10 +23,10 @@ $stage='restore'
 try {
     Record-Step "Restore SDK $(dotnet --version)"
     if ($Offline) {
-        dotnet restore Training.slnx --locked-mode --source $env:NUGET_PACKAGES -p:NuGetAudit=false
-    } else { dotnet restore Training.slnx --locked-mode }
+        dotnet restore Training.slnx -m:1 --locked-mode --source $env:NUGET_PACKAGES -p:NuGetAudit=false
+    } else { dotnet restore Training.slnx -m:1 --locked-mode }
     $stage='build'
-    dotnet build Training.slnx --no-restore
+    dotnet build Training.slnx -m:1 --no-restore
     Record-Step 'Build passed'
     $stage='tests'
     dotnet Checks/bin/Debug/net10.0/Checks.dll all | Tee-Object -FilePath evidence/tests.log

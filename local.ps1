@@ -5,7 +5,8 @@ if (!$env:SigningKey) { throw 'Set SigningKey first' }
 $children=@()
 try {
     foreach ($service in 'Capacity','Enrolments') {
-        $children+=Start-Process dotnet -ArgumentList "$service/bin/Debug/net10.0/$service.dll" -WindowStyle Hidden -PassThru -RedirectStandardOutput ".local/$service.log" -RedirectStandardError ".local/$service.err"
+        $options=if ($service -eq "Capacity") { @{Environment=@{SigningKey=$null}} } else { @{} }
+        $children+=Start-Process dotnet @options -ArgumentList "$service/bin/Debug/net10.0/$service.dll" -WindowStyle Hidden -PassThru -RedirectStandardOutput ".local/$service.log" -RedirectStandardError ".local/$service.err"
     }
     for ($i=0;$i -lt 40;$i++) {
         if ($children.HasExited -contains $true) { throw 'Service stopped. Inspect .local logs' }
