@@ -1,0 +1,5 @@
+$env:DOTNET_CLI_HOME="$PSScriptRoot/.local"
+$env:NUGET_PACKAGES="$PSScriptRoot/.local/packages"
+$env:DOTNET_NOLOGO='1'
+$env:DOTNET_CLI_TELEMETRY_OPTOUT='1'
+$env:DOTNET_GENERATE_ASPNET_CERTIFICATE='false'

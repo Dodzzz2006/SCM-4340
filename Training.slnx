@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Shared/Shared.csproj" />
+  <Project Path="Capacity/Capacity.csproj" />
+  <Project Path="Enrolments/Enrolments.csproj" />
+  <Project Path="Checks/Checks.csproj" />
+</Solution>

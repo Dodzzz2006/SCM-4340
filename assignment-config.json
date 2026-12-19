@@ -1,0 +1,12 @@
+{
+  "assignmentNumber": 4340,
+  "project": "Training",
+  "initialCapacity": 4360,
+  "resources": {
+    "4340-R1": 4360,
+    "4340-R2": 4365,
+    "4340-R3": 4370
+  },
+  "maximumSeats": 5,
+  "uniqueness": "One active enrolment per team per course"
+}

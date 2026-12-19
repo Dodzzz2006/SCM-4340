@@ -1,0 +1,8 @@
+**/bin
+**/obj
+.local
+.git
+.env*
+evidence
+**/*.secret
+**/*.key

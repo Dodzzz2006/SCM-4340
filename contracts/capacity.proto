@@ -1,0 +1,18 @@
+syntax = "proto3";
+package training;
+option csharp_namespace = "Training";
+
+service Seats {
+  rpc Availability (Course) returns (Balance);
+  rpc Apply (Change) returns (Balance);
+}
+message Course { string resource_id = 1; }
+enum ActionKind { UNKNOWN = 0; RESERVE = 1; ADJUST = 2; RELEASE = 3; }
+message Change {
+  string operation_id = 1;
+  string transaction_id = 2;
+  string resource_id = 3;
+  ActionKind kind = 4;
+  int32 seats = 5;
+}
+message Balance { int32 remaining_capacity = 1; }
