@@ -1,3 +1,4 @@
+using CoreWCF.Configuration;
 using Training;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Microsoft.IdentityModel.Tokens;
@@ -8,6 +9,8 @@ builder.WebHost.ConfigureKestrel(k => k.ConfigureEndpointDefaults(e => e.Protoco
 builder.WebHost.UseUrls(builder.Configuration["Listen"] ?? "http://127.0.0.1:5101");
 builder.Services.AddSingleton(Rules.Load());
 builder.Services.AddSingleton<Register>();
+builder.Services.AddServiceModelServices();
+builder.Services.AddTransient(sp => new AvailabilityService(sp.GetRequiredService<Register>()));
 builder.Services.AddSingleton<Feed>();
 builder.Services.AddGrpcClient<Seats.SeatsClient>(o =>
     o.Address = new Uri(builder.Configuration["CapacityUrl"] ?? "http://127.0.0.1:5102"));
@@ -36,6 +39,9 @@ app.UseStatusCodePages(c => c.HttpContext.Response.WriteAsJsonAsync(new {
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseWebSockets();
+app.UseServiceModel(s => s.AddService<AvailabilityService>()
+    .AddServiceEndpoint<AvailabilityService,IAvailability>(new CoreWCF.BasicHttpBinding(), "/soap"));
+app.MapGet("/openapi.json", () => Results.File(Path.Combine(AppContext.BaseDirectory, "openapi.json"), "application/json"));
 app.MapGet("/ready", async (Register r, Rules rules) => {
     try { await r.Read(rules.Resources.Keys.First()); return Results.Ok(); }
     catch { return Results.StatusCode(503); }

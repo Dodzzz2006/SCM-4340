@@ -1,0 +1,3 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Body><GetAvailability xmlns="urn:training"><resourceId>4340-R1</resourceId></GetAvailability></s:Body>
+</s:Envelope>

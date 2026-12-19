@@ -1,0 +1,597 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Training enrolments",
+    "version": "1.0"
+  },
+  "security": [
+    {
+      "Bearer": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "Bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "Entry": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "transactionId",
+          "team",
+          "resourceId",
+          "seats"
+        ],
+        "properties": {
+          "transactionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "team": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "resourceId": {
+            "type": "string",
+            "example": "4340-R1"
+          },
+          "seats": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Official limit from assignment-config.json"
+          }
+        }
+      },
+      "Create": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "team",
+          "resourceId",
+          "seats"
+        ],
+        "properties": {
+          "team": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "resourceId": {
+            "type": "string",
+            "example": "4340-R1"
+          },
+          "seats": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Official limit from assignment-config.json"
+          }
+        }
+      },
+      "Edit": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "seats"
+        ],
+        "properties": {
+          "seats": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Official limit from assignment-config.json"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/enrolments": {
+      "post": {
+        "description": "Create one active enrolment per team and course.",
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Entry"
+                },
+                "example": {
+                  "transactionId": "69a34b81-e2ab-4008-af78-f205922f887a",
+                  "team": "Team-A",
+                  "resourceId": "4340-R1",
+                  "seats": 3
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON or seats outside the allowed range",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Invalid JSON or seats outside the allowed range"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Unauthorized"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown course or inactive transaction",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Unknown course or inactive transaction"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Already enrolled or insufficient capacity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Already enrolled or insufficient capacity"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Unsupported Media Type"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Unexpected server error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Capacity unavailable or outcome pending reconciliation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Capacity unavailable or outcome pending reconciliation"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Create"
+              },
+              "example": {
+                "team": "Team-A",
+                "resourceId": "4340-R1",
+                "seats": 3
+              }
+            }
+          }
+        }
+      }
+    },
+    "/enrolments/{id}": {
+      "get": {
+        "description": "Read an active enrolment. Cancelled IDs return 404.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Entry"
+                },
+                "example": {
+                  "transactionId": "69a34b81-e2ab-4008-af78-f205922f887a",
+                  "team": "Team-A",
+                  "resourceId": "4340-R1",
+                  "seats": 3
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Unauthorized"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown course or inactive transaction",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Unknown course or inactive transaction"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Already enrolled or insufficient capacity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Already enrolled or insufficient capacity"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Unexpected server error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Capacity unavailable or outcome pending reconciliation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Capacity unavailable or outcome pending reconciliation"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "69a34b81-e2ab-4008-af78-f205922f887a"
+          }
+        ]
+      },
+      "put": {
+        "description": "Administrator only. Replace seat count. Team and resourceId are immutable.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Entry"
+                },
+                "example": {
+                  "transactionId": "69a34b81-e2ab-4008-af78-f205922f887a",
+                  "team": "Team-A",
+                  "resourceId": "4340-R1",
+                  "seats": 5
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON or seats outside the allowed range",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Invalid JSON or seats outside the allowed range"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Unauthorized"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Forbidden"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown course or inactive transaction",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Unknown course or inactive transaction"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Already enrolled or insufficient capacity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Already enrolled or insufficient capacity"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Unsupported Media Type"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Unexpected server error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Capacity unavailable or outcome pending reconciliation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Capacity unavailable or outcome pending reconciliation"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "69a34b81-e2ab-4008-af78-f205922f887a"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Edit"
+              },
+              "example": {
+                "seats": 5
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "description": "Administrator only. Cancel once and return the removed record.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Entry"
+                },
+                "example": {
+                  "transactionId": "69a34b81-e2ab-4008-af78-f205922f887a",
+                  "team": "Team-A",
+                  "resourceId": "4340-R1",
+                  "seats": 3
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Unauthorized"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Forbidden"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown course or inactive transaction",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Unknown course or inactive transaction"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Already enrolled or insufficient capacity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Already enrolled or insufficient capacity"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Unexpected server error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Capacity unavailable or outcome pending reconciliation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Capacity unavailable or outcome pending reconciliation"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "69a34b81-e2ab-4008-af78-f205922f887a"
+          }
+        ]
+      }
+    }
+  }
+}
